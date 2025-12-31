@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umaadevi | SaaS Product Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --deep-black: #0a0a0a;
+            --sandal-paper: #f5e8d0;
+            --aged-paper: #e8d9b9;
+            --muted-grey: #8a8a8a;
+            --off-white: #f8f8f8;
+            --accent-red: #8b2e2e;
+            --border-grey: #2a2a2a;
+            --grey-black: #000000;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background-color: var(--grey-black);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: transparent;
+            z-index: 1000;
+            animation: navScale 0.8s ease-out forwards;
+            transform: scale(1.5);
+            opacity: 0;
+        }
+        
+        @keyframes navScale {
+            0% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--sandal-paper);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-family: 'IBM Plex Serif', serif;
+            color: var(--sandal-paper);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--sandal-paper) 0%, var(--sandal-paper) 95%, transparent 100%);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.9;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--off-white);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(245, 232, 208, 0.1);
+            border: 1px solid var(--sandal-paper);
+            color: var(--sandal-paper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .icon-btn:hover {
+            background-color: var(--sandal-paper);
+            color: var(--deep-black);
+            transform: translateY(-2px) scale(1.1);
+            box-shadow: 0 4px 12px rgba(245, 232, 208, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero * {
+            cursor: none !important;
+        }
+        
+        .hero .btn {
+            cursor: pointer !important;
+        }
+        
+        .hero-texture {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            object-fit: cover;
+            object-position: top;
+            opacity: 0.12;
+            z-index: 0;
+            pointer-events: none;
+            transition: all 1.5s ease-out;
+            animation: textureZoom 2s ease-out forwards;
+        }
+        
+        @keyframes textureZoom {
+            0% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Custom Cursor with Mask Effect */
+        .custom-cursor {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: difference;
+        }
+        
+        .custom-cursor.active {
+            opacity: 1;
+        }
+        
+        .cursor-inner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--sandal-paper);
+            filter: blur(40px);
+            opacity: 0.9;
+        }
+        
+        .cursor-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+        }
+        
+        /* Text masking effect - Invert cursor effect */
+        .hero-intro, .heading-primary, .heading-secondary {
+            position: relative;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        
+        .hero-intro {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1.6875rem;
+            color: var(--muted-grey);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            opacity: 1;
+        }
+        
+        .typing-text {
+            display: inline;
+            white-space: nowrap;
+            border-right: 3px solid var(--sandal-paper);
+            animation: blink 0.75s step-end infinite;
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--sandal-paper); }
+        }
+        
+        .typing-text.typing-done {
+            border-right: none;
+            animation: none;
+        }
+        
+        .heading-primary {
+            font-family: 'Fraunces', serif;
+            font-size: 127px;
+            line-height: 1.1;
+            color: var(--sandal-paper);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: blurAppear 1.5s ease-out 0.5s forwards;
+            opacity: 0;
+            filter: blur(10px);
+        }
+        
+        @keyframes blurAppear {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+        
+        .heading-secondary {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--muted-grey);
+            margin-bottom: 2.5rem;
+            animation: blurAppear 1.8s ease-out 0.6s forwards;
+            opacity: 0;
+            filter: blur(10px);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: blurAppear 2s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background-color: var(--sandal-paper);
+            color: var(--deep-black);
+            border: 2px solid var(--sandal-paper);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--sandal-paper);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 232, 208, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--sandal-paper);
+            border: 2px solid var(--sandal-paper);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--sandal-paper);
+            color: var(--deep-black);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 232, 208, 0.3);
+        }
+        
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--deep-black);
+            border: 2px solid var(--deep-black);
+        }
+        
+        .btn-ghost:hover {
+            background-color: var(--deep-black);
+            color: var(--sandal-paper);
+            transform: translateY(-2px);
+        }
+        
+        /* Casefile Taskbar */
+        .casefile-taskbar {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem 0.5rem;
+            background-color: rgba(26, 26, 26, 0.85);
+            border-right: 1px solid var(--border-grey);
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        
+        .casefile-taskbar.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .casefile-tab {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            padding: 1.5rem 0.8rem;
+            background-color: rgba(42, 42, 42, 0.7);
+            color: rgba(245, 232, 208, 0.5);
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-right: none;
+            border-radius: 0 4px 4px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .casefile-tab:hover {
+            color: var(--sandal-paper);
+            background-color: rgba(42, 42, 42, 0.9);
+        }
+        
+        .casefile-tab.active {
+            color: var(--deep-black);
+            background-color: var(--sandal-paper);
+            border-color: var(--sandal-paper);
+            font-weight: 600;
+            box-shadow: 2px 0 5px rgba(245, 232, 208, 0.3);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+        
+        .section:first-of-type {
+            margin-top: 0;
+        }
+        
+        .section-header {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--sandal-paper);
+        }
+        
+        .section-subtitle {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1.1rem;
+            color: var(--muted-grey);
+            padding-left: 0.2rem;
+        }
+        
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .project-card {
+            display: flex;
+            align-items: stretch;
+            background-image: url('Card bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            min-height: 380px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(245, 232, 208, 0.95);
+            z-index: 0;
+        }
+        
+        .project-info {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .project-info h3 {
+            color: var(--deep-black);
+            margin-bottom: 10px;
+            font-family: 'Fraunces', serif;
+            font-size: 46px;
+            line-height: 1.1;
+        }
+        
+        .project-keywords {
+            color: var(--deep-black);
+            margin-bottom: 10px;
+            font-size: 22px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .project-info p {
+            color: var(--deep-black);
+            margin-top: 0;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .project-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .project-visual img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            max-height: 100%;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .about-content.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .about-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        
+        .about-visual img {
+            width: 70%;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        .about-text h3 {
+            color: var(--sandal-paper);
+            margin-bottom: 1rem;
+            font-size: 2.2375rem;
+            font-family: 'Caveat', cursive;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 2rem;
+        }
+        
+        .about-skill-tag {
+            padding: 0.6rem 1.2rem;
+            background-color: rgba(160, 69, 69, 0.2);
+            border: 1px solid rgba(160, 69, 69, 0.4);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--off-white);
+            font-family: 'IBM Plex Serif', serif;
+            font-weight: 700;
+        }
+        
+        .about-cta {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        /* Process Section - Detective Board Style */
+        .process-section {
+            margin-top: 4rem;
+            padding: 6rem 2rem;
+        }
+        
+        .process-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        
+        .process-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--sandal-paper);
+        }
+        
+        .process-header p {
+            color: var(--muted-grey);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .process-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0 1.5rem 0;
+        }
+        
+        .process-steps {
+            position: relative;
+        }
+        
+        .process-thread-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+        }
+        
+        .process-thread {
+            stroke: var(--accent-red);
+            stroke-width: 4;
+            fill: none;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+        
+        .process-thread.drawn {
+            stroke-dashoffset: 0 !important;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 8rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .process-step.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Alternating layout - image left/right */
+        .process-step:nth-child(odd) {
+            flex-direction: row;
+            padding-left: 5%;
+        }
+        
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-right: 5%;
+        }
+        
+        .process-step-visual {
+            flex: 0 0 350px;
+            height: 350px;
+            position: relative;
+            z-index: 3;
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+            border-radius: 4px;
+            padding: 0;
+        }
+        
+        .process-step:nth-child(even) .process-step-visual {
+            transform: rotate(3deg);
+        }
+        
+        .process-step:nth-child(odd) .process-step-visual:hover {
+            transform: rotate(0deg) scale(1.02) !important;
+        }
+        
+        .process-step:nth-child(even) .process-step-visual:hover {
+            transform: rotate(0deg) scale(1.02) !important;
+        }
+        
+        .process-step-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 3px solid var(--border-grey);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            display: block;
+        }
+        
+        .process-pin {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            box-shadow: 0 0 20px rgba(139, 46, 46, 0.9), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+            z-index: 4;
+        }
+        
+        /* Pin positions - inside images with 20px padding */
+        /* Step 1: top-left */
+        .process-step[data-step="1"] .process-pin {
+            top: 20px;
+            left: 20px;
+        }
+        
+        /* Step 2: top-right */
+        .process-step[data-step="2"] .process-pin {
+            top: 20px;
+            right: 20px;
+        }
+        
+        /* Step 3: top-left */
+        .process-step[data-step="3"] .process-pin {
+            top: 20px;
+            left: 20px;
+        }
+        
+        /* Step 4: top-right */
+        .process-step[data-step="4"] .process-pin {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .process-step-content {
+            flex: 1;
+            padding: 2.5rem;
+            background-color: rgba(20, 20, 20, 0.95);
+            border: 1px solid var(--border-grey);
+            border-radius: 4px;
+            max-width: 500px;
+        }
+        
+        .process-step-number {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.85rem;
+            color: var(--sandal-paper);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .process-step-content h3 {
+            color: var(--sandal-paper);
+            margin-bottom: 0.8rem;
+            font-size: 1.8rem;
+        }
+        
+        .process-step-content p {
+            color: var(--muted-grey);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .process-step-content .btn-ghost {
+            color: var(--sandal-paper);
+            border-color: var(--sandal-paper);
+        }
+        
+        .process-step-content .btn-ghost:hover {
+            background-color: var(--sandal-paper);
+            color: var(--deep-black);
+        }
+
+        
+        /* Skills Section - Evidence Locker Theme */
+        .skills-section {
+            margin-top: 3.2rem;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        
+        .skills-section .section-header {
+            margin-bottom: 4rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .skill-category {
+            position: relative;
+            padding: 0;
+            background: transparent;
+            border: none;
+            opacity: 0;
+            transform: translateY(40px) rotate(-5deg);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .skill-category.reveal {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+        
+        /* Evidence folder design */
+        .skill-folder {
+            position: relative;
+            background-color: rgba(245, 232, 208, 0.96);
+            border: 2px solid rgba(139, 46, 46, 0.3);
+            border-radius: 4px;
+            padding: 2.5rem 2rem;
+            min-height: 380px;
+            transform: rotate(-2deg);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skill-category:nth-child(2) .skill-folder {
+            transform: rotate(1deg);
+        }
+        
+        .skill-category:nth-child(3) .skill-folder {
+            transform: rotate(-1.5deg);
+        }
+        
+        .skill-category:hover .skill-folder {
+            transform: rotate(0deg) translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-red);
+        }
+        
+        /* Folder tab at top */
+        .skill-folder::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 120px;
+            height: 25px;
+            background-color: rgba(245, 232, 208, 0.96);
+            border: 2px solid rgba(139, 46, 46, 0.3);
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.4s ease;
+        }
+        
+        .skill-category:hover .skill-folder::before {
+            background-color: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+        
+        /* Evidence stamp effect */
+        .skill-folder::after {
+            content: 'CLASSIFIED';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(139, 46, 46, 0.3);
+            border: 2px solid rgba(139, 46, 46, 0.3);
+            padding: 4px 12px;
+            border-radius: 2px;
+            transform: rotate(12deg);
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+        }
+        
+        .skill-category:hover .skill-folder::after {
+            color: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: rotate(8deg);
+        }
+        
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(139, 46, 46, 0.2);
+            color: var(--deep-black);
+            font-size: 1.5rem;
+            font-family: 'IBM Plex Serif', serif;
+            font-weight: 700;
+        }
+        
+        .skill-category h3 img {
+            width: 1.4rem;
+            height: 1.4rem;
+            object-fit: contain;
+            opacity: 0.8;
+        }
+        
+        .skill-category:nth-child(2) h3 img {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+        
+        .skill-category:nth-child(3) h3 img {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+        
+        /* Evidence tags for skills */
+        .skill-list {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .skill-list li {
+            position: relative;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(139, 46, 46, 0.15);
+            border-left: 3px solid var(--accent-red);
+            border-radius: 2px;
+            color: var(--deep-black);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Evidence tag hole punch effect */
+        .skill-list li::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skill-list li:hover {
+            transform: translateX(8px);
+            background-color: rgba(255, 255, 255, 0.9);
+            border-left-width: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Paper clip decoration */
+        .skill-category:nth-child(1) .skill-folder {
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(192, 192, 192, 0.4) 0%, transparent 8%),
+                radial-gradient(circle at 88% 12%, rgba(192, 192, 192, 0.4) 0%, transparent 8%);
+        }
+        
+        .skill-category:nth-child(2) .skill-folder {
+            background-image: 
+                radial-gradient(circle at 85% 8%, rgba(192, 192, 192, 0.4) 0%, transparent 8%),
+                radial-gradient(circle at 87% 10%, rgba(192, 192, 192, 0.4) 0%, transparent 8%);
+        }
+        
+        .skill-category:nth-child(3) .skill-folder {
+            background-image: 
+                radial-gradient(circle at 92% 12%, rgba(192, 192, 192, 0.4) 0%, transparent 8%),
+                radial-gradient(circle at 90% 14%, rgba(192, 192, 192, 0.4) 0%, transparent 8%);
+        }
+        
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, 
+                transparent, 
+                var(--border-grey) 10%, 
+                var(--border-grey) 90%, 
+                transparent);
+        }
+        
+        .experience-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .experience-item.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .experience-dot {
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(139, 46, 46, 0.6);
+        }
+        
+        .experience-content h3 {
+            color: var(--sandal-paper);
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-org {
+            font-family: 'IBM Plex Serif', serif;
+            color: var(--muted-grey);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .experience-org .duration {
+            color: var(--sandal-paper);
+            font-weight: 600;
+        }
+        
+        .experience-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .experience-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--sandal-paper);
+            text-decoration: none;
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.9rem;
+            border: 1.5px solid var(--sandal-paper);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .experience-link:hover {
+            background-color: rgba(245, 232, 208, 0.1);
+            border-color: var(--sandal-paper);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(245, 232, 208, 0.2);
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 4rem;
+            background-image: url('contact bg.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.95) translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .contact-content.reveal {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        
+        .contact-content::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(245, 232, 208, 0.96);
+            border-radius: 8px;
+            z-index: 0;
+        }
+        
+        .contact-content > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--deep-black);
+        }
+        
+        .contact-header p {
+            color: rgba(10, 10, 10, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            text-decoration: none;
+            background-color: transparent;
+            border: 2px solid var(--deep-black);
+            color: var(--deep-black);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--deep-black);
+            color: var(--sandal-paper);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(10, 10, 10, 0.3);
+        }
+        
+        .contact-btn-label {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(10, 10, 10, 0.8);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 6rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, transparent, rgba(20, 20, 20, 0.5));
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            color: var(--sandal-paper);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            animation: footerGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes footerGlow {
+            0%, 100% {
+                opacity: 0.6;
+                box-shadow: 0 0 5px rgba(139, 46, 46, 0.3);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(139, 46, 46, 0.8), 0 0 30px rgba(139, 46, 46, 0.4);
+            }
+        }
+        
+        .footer-tagline {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 1rem;
+            color: var(--muted-grey);
+            margin-bottom: 1.2rem;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-link {
+            color: var(--sandal-paper);
+            text-decoration: none;
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--off-white);
+        }
+        
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        
+        .footer-copyright {
+            font-family: 'IBM Plex Serif', serif;
+            font-size: 0.85rem;
+            color: rgba(138, 138, 138, 0.6);
+            letter-spacing: 0.5px;
+            margin-top: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .heading-primary {
+                font-size: 80px;
+            }
+            
+            .project-card {
+                flex-direction: column;
+            }
+            
+            .project-visual {
+                width: 100%;
+                order: -1;
+                min-height: 250px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-visual {
+                order: -1;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-step {
+                flex-direction: column !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin-bottom: 3rem;
+            }
+            
+            .process-step-visual {
+                margin: 0;
+                transform: rotate(0deg) !important;
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .process-step-content {
+                max-width: 100%;
+            }
+            
+            .process-thread-svg {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .heading-primary {
+                font-size: 60px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .casefile-taskbar {
+                display: none;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            /* Normal cursor on mobile */
+            .hero * {
+                cursor: default !important;
+            }
+            
+            .custom-cursor {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">Umaadevi</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="mailto:umaadevi.prasad@gmail.com" class="icon-btn" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://linkedin.com/in/umaadevi-2176-p" class="icon-btn" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Custom Cursor for Hero -->
+    <div class="custom-cursor" id="customCursor">
+        <div class="cursor-inner"></div>
+        <img src="Cursor.png" alt="" class="cursor-icon">
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <img src="hero texture.png" alt="" class="hero-texture" id="heroTexture">
+        <div class="container">
+            <p class="hero-intro"><span class="typing-text" id="typingText"></span></p>
+            <h1 class="heading-primary">Product Designer</h1>
+            <p class="heading-secondary">Designing user-centered SaaS products through research, UX strategy, and clean UI.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View Work</a>
+                <a href="#" class="btn btn-secondary" download>Download Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casefile Taskbar -->
+    <div class="casefile-taskbar">
+        <a href="#projects" class="casefile-tab active">Projects</a>
+        <a href="#about" class="casefile-tab">About</a>
+        <a href="#skills" class="casefile-tab">Skills</a>
+        <a href="#experience" class="casefile-tab">Experience</a>
+        <a href="#contact" class="casefile-tab">Contact</a>
+    </div>
+""
+   
+ <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Case Files</h2>
+                    <p class="section-subtitle">Selected product design investigations</p>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Cue Studio</h3>
+                        <p class="project-keywords">AI SaaS · UX-Driven · Human-First Writing Tool</p>
+                        <p>A creator-focused platform for ideation, drafting, and publishing built around clear, trustworthy AI interactions.</p>
+                        <a href="cue-studio-case-study.html" class="btn btn-ghost">View Case Study</a>
+                    </div>
+                    <div class="project-visual">
+                        <img src="Cue studio.png" alt="Cue Studio">
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Bookie</h3>
+                        <p class="project-keywords">Mobile · Product Thinking · Internship</p>
+                        <p>A platform that helps students to discover, share, borrow, and download study materials through clear flows shaped by user insights.</p>
+                        <a href="bookie-case-study.html" class="btn btn-ghost">View Case Study</a>
+                    </div>
+                    <div class="project-visual">
+                        <img src="Bookie project.png" alt="Bookie">
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Splash</h3>
+                        <p class="project-keywords">Personal · Concept Product · Experience Design</p>
+                        <p>A mobile travel discovery app for youth, helping users find smart local tips, hidden spots, and community shared microhacks.</p>
+                        <a href="splash-case-study.html" class="btn btn-ghost">View Case Study</a>
+                    </div>
+                    <div class="project-visual">
+                        <img src="Splash.png" alt="Splash">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Investigator Profile</h2>
+                    <p class="section-subtitle">Who I am, how I think, and how I design</p>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-visual">
+                    <img src="Profile.png" alt="Profile">
+                </div>
+                <div class="about-text">
+                    <h3>I'm Umaadevi P</h3>
+                    <p>A SaaS Product Designer who approaches design like an investigation - observe behavior, collect evidence, test assumptions, and ship clarity. I focus on building user-centric SaaS experiences with strong UX reasoning, clean UI systems, and decisions that scale beyond just one screen.</p>
+                    <div class="about-skills">
+                        <span class="about-skill-tag">UX research</span>
+                        <span class="about-skill-tag">Product thinking</span>
+                        <span class="about-skill-tag">Design systems</span>
+                        <span class="about-skill-tag">AI UX</span>
+                        <span class="about-skill-tag">Prototyping</span>
+                    </div>
+                    <div class="about-cta">
+                        <a href="#contact" class="btn btn-primary">Contact</a>
+                        <a href="#process" class="btn btn-secondary">View Process</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Process Section -->
+            <div id="process" class="process-section">
+                <div class="process-header">
+                    <h2>Investigation Process</h2>
+                    <p>A systematic approach to uncovering insights and delivering intentional design solutions</p>
+                </div>
+                
+                <div class="process-container">
+                    <div class="process-steps" id="processSteps">
+                        <svg class="process-thread-svg" id="threadSvg">
+                            <path class="process-thread" id="threadPath" d=""/>
+                        </svg>
+                        
+                        <div class="process-step active" data-step="1">
+                            <div class="process-step-visual">
+                                <img src="step1.png" alt="Research">
+                                <div class="process-pin"></div>
+                            </div>
+                            <div class="process-step-content">
+                                <div class="process-step-number">STEP 01</div>
+                                <h3>Research & Find Patterns</h3>
+                                <p>Gather evidence, uncover friction, and turn insights into prioritized, actionable hypotheses.</p>
+                                <a href="#" class="btn btn-ghost">View in Case Study</a>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step" data-step="2">
+                            <div class="process-step-visual">
+                                <img src="step2.png" alt="Prototype">
+                                <div class="process-pin"></div>
+                            </div>
+                            <div class="process-step-content">
+                                <div class="process-step-number">STEP 02</div>
+                                <h3>Prototype</h3>
+                                <p>Low-to-mid fidelity flows to validate assumptions before polish.</p>
+                                <a href="#" class="btn btn-ghost">View in Case Study</a>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step" data-step="3">
+                            <div class="process-step-visual">
+                                <img src="step3.png" alt="Design">
+                                <div class="process-pin"></div>
+                            </div>
+                            <div class="process-step-content">
+                                <div class="process-step-number">STEP 03</div>
+                                <h3>Design</h3>
+                                <p>High-fidelity UI, components, and accessible interactions.</p>
+                                <a href="#" class="btn btn-ghost">View in Case Study</a>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step" data-step="4">
+                            <div class="process-step-visual">
+                                <img src="step4.png" alt="Validate">
+                                <div class="process-pin"></div>
+                            </div>
+                            <div class="process-step-content">
+                                <div class="process-step-number">STEP 04</div>
+                                <h3>Validate & Iterate</h3>
+                                <p>Measure outcomes, run short tests, and refine the solution.</p>
+                                <a href="#" class="btn btn-ghost">View in Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Tools & Methods</h2>
+                    <p class="section-subtitle">The evidence I work with</p>
+                </div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-folder">
+                        <h3><img src="UX.png" alt="UX"> UX Skills</h3>
+                        <ul class="skill-list">
+                            <li>User Research & Interviews</li>
+                            <li>Information Architecture</li>
+                            <li>Wireframing & Prototyping</li>
+                            <li>Usability Testing</li>
+                            <li>User Journey Mapping</li>
+                            <li>Persona Development</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-folder">
+                        <h3><img src="UI.png" alt="UI"> UI Skills</h3>
+                        <ul class="skill-list">
+                            <li>Visual Design & Typography</li>
+                            <li>Design Systems</li>
+                            <li>Interaction Design</li>
+                            <li>Responsive Design</li>
+                            <li>Accessibility Standards</li>
+                            <li>UI Animation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-folder">
+                        <h3><img src="Tools.png" alt="Tools"> Tools</h3>
+                        <ul class="skill-list">
+                            <li>Figma & Framer</li>
+                            <li>FigJam</li>
+                            <li>Canva</li>
+                            <li>Notion</li>
+                            <li>Maze</li>
+                            <li>HTML/CSS Basics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Field Experience</h2>
+                    <p class="section-subtitle">Applied work, learning, and collaboration</p>
+                </div>
+            </div>
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-dot"></div>
+                    <div class="experience-content">
+                        <h3>UI/UX Team Intern</h3>
+                        <div class="experience-org">Gravity AI <span class="duration">· 2 months</span></div>
+                        <p>Contributed to planning, research, and design as part of a UI/UX team. Conducted page-level user interviews, identified patterns, participated in reviews and meetings, and executed responsive design improvements.</p>
+                        <div class="experience-links">
+                            <a href="https://linkedin.com/in/umaadevi-2176-p" class="experience-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-dot"></div>
+                    <div class="experience-content">
+                        <h3>Front-End Developer Intern</h3>
+                        <div class="experience-org">Edunet Foundation (AICTE) <span class="duration">· 6 weeks</span></div>
+                        <p>Designed and built a task manager for a real-world problem, applying UX principles to simplify user decisions. Developed the solution in code using AI-assisted vibe coding while maintaining usability and clarity.</p>
+                        <div class="experience-links">
+                            <a href="https://umaadevi-p.github.io/IBM-Web-Development-Internship/" class="experience-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-dot"></div>
+                    <div class="experience-content">
+                        <h3>UI/UX Designer Intern</h3>
+                        <div class="experience-org">PrismStudio <span class="duration">· 1 month</span></div>
+                        <p>Owned the problem definition and delivered the full design flow within a tight timeline. Conducted user research, synthesized patterns into personas, and translated insights into structured wireframes and component-based UI designs.</p>
+                        <div class="experience-links">
+                            <a href="#" class="experience-link">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-dot"></div>
+                    <div class="experience-content">
+                        <h3>UI/UX Designer Intern</h3>
+                        <div class="experience-org">The Stellar Gateway <span class="duration">· 2 months</span></div>
+                        <p>Led the design of a new product variant integrated into the main website, following the existing design system. Designed 3 core pages from wireframes to high-fidelity mockups and interactive prototypes, with clear developer notes for smooth implementation.</p>
+                        <div class="experience-links">
+                            <a href="https://www.notion.so/AstroConnect-UI-UX-Internship-at-Stellar-Gateway-22dc52c55c5a800bb852f57f8605de7d?source=copy_link" class="experience-link">
+                                <i class="fas fa-sticky-note"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-header">
+                    <h2>Ready for New Cases</h2>
+                    <p>Have a problem worth solving? Let's investigate together and uncover the right solution.</p>
+                </div>
+                
+                <div class="contact-buttons">
+                    <div class="contact-btn-wrapper">
+                        <a href="mailto:umaadevi.prasad@gmail.com" class="contact-btn">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <span class="contact-btn-label">Email</span>
+                    </div>
+                    <div class="contact-btn-wrapper">
+                        <a href="https://linkedin.com/in/umaadevi-2176-p" class="contact-btn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <span class="contact-btn-label">LinkedIn</span>
+                    </div>
+                    <div class="contact-btn-wrapper">
+                        <a href="https://github.com/Umaadevi-P" class="contact-btn">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <span class="contact-btn-label">GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Umaadevi</div>
+                <p class="footer-tagline">"Every great design starts with an even better investigation"</p>
+                <p class="footer-copyright">© 2025 Umaadevi P. Designed & Built with curiosity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Typing animation
+            const typingText = document.getElementById('typingText');
+            const textContent = "Hi, I'm Umaadevi P";
+            let charIndex = 0;
+            
+            typingText.textContent = '';
+            
+            function typeChar() {
+                if (charIndex < textContent.length) {
+                    typingText.textContent += textContent.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 100);
+                } else {
+                    setTimeout(() => {
+                        typingText.classList.add('typing-done');
+                    }, 500);
+                }
+            }
+            
+            setTimeout(typeChar, 500);
+            
+            // Custom cursor for hero section with invert mask effect
+            const hero = document.querySelector('.hero');
+            const customCursor = document.getElementById('customCursor');
+            const heroTexts = hero.querySelectorAll('.hero-intro, .heading-primary, .heading-secondary');
+            const heroButtons = hero.querySelectorAll('.btn');
+            let cursorX = 0, cursorY = 0;
+            
+            function updateCursor(e) {
+                cursorX = e.clientX;
+                cursorY = e.clientY;
+                customCursor.style.left = cursorX + 'px';
+                customCursor.style.top = cursorY + 'px';
+            }
+            
+            function checkTextHover(e) {
+                let isOverAnyText = false;
+                let isOverButton = false;
+                const bufferZone = 10; // 10px buffer around buttons
+                
+                // Check if over buttons with buffer zone
+                heroButtons.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    if (e.clientX >= rect.left - bufferZone && e.clientX <= rect.right + bufferZone &&
+                        e.clientY >= rect.top - bufferZone && e.clientY <= rect.bottom + bufferZone) {
+                        isOverButton = true;
+                    }
+                });
+                
+                // If over button or in buffer zone, hide cursor
+                if (isOverButton) {
+                    customCursor.classList.remove('active');
+                    return;
+                }
+                
+                // Check if cursor intersects with text
+                heroTexts.forEach(text => {
+                    const rect = text.getBoundingClientRect();
+                    const cursorRadius = 150; // Half of cursor size (300px / 2)
+                    
+                    // Check if cursor circle intersects with text
+                    const isIntersecting = !(
+                        e.clientX + cursorRadius < rect.left ||
+                        e.clientX - cursorRadius > rect.right ||
+                        e.clientY + cursorRadius < rect.top ||
+                        e.clientY - cursorRadius > rect.bottom
+                    );
+                    
+                    if (isIntersecting) {
+                        isOverAnyText = true;
+                    }
+                });
+                
+                if (isOverAnyText) {
+                    customCursor.classList.add('active');
+                } else {
+                    customCursor.classList.remove('active');
+                }
+            }
+            
+            hero.addEventListener('mousemove', (e) => {
+                updateCursor(e);
+                checkTextHover(e);
+            });
+            
+            hero.addEventListener('mouseleave', () => {
+                customCursor.classList.remove('active');
+            });
+            
+            // Parallax effect for hero texture with enhanced speed
+            const heroTexture = document.getElementById('heroTexture');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                if (heroTexture && scrolled < window.innerHeight) {
+                    // 150% speed parallax effect (1.5x the scroll speed)
+                    heroTexture.style.transform = `scale(${1 + scrolled * 0.0001}) translateY(${scrolled * 0.45}px)`;
+                }
+            });
+            
+            // Sidebar visibility
+            const casefileTaskbar = document.querySelector('.casefile-taskbar');
+            const heroSection = document.getElementById('hero');
+            
+            function updateSidebarVisibility() {
+                const heroBottom = heroSection.offsetHeight;
+                const scrollPosition = window.scrollY;
+                
+                if (scrollPosition >= heroBottom - 100) {
+                    casefileTaskbar.classList.add('visible');
+                } else {
+                    casefileTaskbar.classList.remove('visible');
+                }
+            }
+            
+            // Active tab tracking
+            const casefileTabs = document.querySelectorAll('.casefile-tab');
+            const sections = document.querySelectorAll('.section');
+            
+            function updateActiveTab() {
+                let currentSection = '';
+                const scrollPosition = window.scrollY + 200;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                casefileTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.getAttribute('href') === '#' + currentSection) {
+                        tab.classList.add('active');
+                    }
+                });
+            }
+            
+            // Process section - Detective board with precise thread connection
+            const processSteps = document.querySelectorAll('.process-step');
+            const processSection = document.getElementById('process');
+            const threadPath = document.getElementById('threadPath');
+            const threadSvg = document.getElementById('threadSvg');
+            let threadInitialized = false;
+            let currentThreadProgress = 0;
+            let pins = [];
+            
+            function updateProcessSteps() {
+                if (!processSection) return;
+                
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                
+                // Initialize thread path once
+                if (!threadInitialized) {
+                    initializeThread();
+                }
+                
+                // Reveal steps and update thread as user scrolls
+                let visibleSteps = 0;
+                processSteps.forEach((step, index) => {
+                    const stepTop = step.getBoundingClientRect().top;
+                    
+                    // Reveal step
+                    if (stepTop < windowHeight * 0.7) {
+                        if (!step.classList.contains('active')) {
+                            setTimeout(() => {
+                                step.classList.add('active');
+                            }, index * 200);
+                        }
+                        visibleSteps = index + 1;
+                    }
+                });
+                
+                // Update thread progress based on visible steps
+                if (visibleSteps > 0 && threadInitialized) {
+                    updateThreadProgress(visibleSteps);
+                }
+            }
+            
+            function initializeThread() {
+                if (!threadPath || !threadSvg) return;
+                
+                const stepsContainer = document.querySelector('.process-steps');
+                if (!stepsContainer) return;
+                
+                pins = [];
+                
+                // Get pin positions in order: step 1, 2, 3, 4
+                for (let i = 1; i <= 4; i++) {
+                    const step = document.querySelector(`.process-step[data-step="${i}"]`);
+                    if (step) {
+                        const pin = step.querySelector('.process-pin');
+                        if (pin) {
+                            const visual = pin.parentElement;
+                            const stepElement = visual.parentElement;
+                            
+                            let x = stepElement.offsetLeft + visual.offsetLeft + pin.offsetLeft + (pin.offsetWidth / 2);
+                            let y = stepElement.offsetTop + visual.offsetTop + pin.offsetTop + (pin.offsetHeight / 2);
+                            
+                            pins.push({ x, y });
+                        }
+                    }
+                }
+                
+                if (pins.length === 4) {
+                    const maxX = Math.max(...pins.map(p => p.x)) + 50;
+                    const maxY = Math.max(...pins.map(p => p.y)) + 50;
+                    
+                    threadSvg.setAttribute('width', maxX);
+                    threadSvg.setAttribute('height', maxY);
+                    
+                    const pathData = `M ${pins[0].x} ${pins[0].y} L ${pins[1].x} ${pins[1].y} L ${pins[2].x} ${pins[2].y} L ${pins[3].x} ${pins[3].y}`;
+                    threadPath.setAttribute('d', pathData);
+                    
+                    const pathLength = threadPath.getTotalLength();
+                    threadPath.style.strokeDasharray = pathLength;
+                    threadPath.style.strokeDashoffset = pathLength;
+                    
+                    threadInitialized = true;
+                }
+            }
+            
+            function updateThreadProgress(visibleSteps) {
+                if (!threadPath || pins.length !== 4) return;
+                
+                const pathLength = threadPath.getTotalLength();
+                const targetProgress = visibleSteps / 4; // 0.25, 0.5, 0.75, 1.0
+                
+                if (targetProgress > currentThreadProgress) {
+                    currentThreadProgress = targetProgress;
+                    const offset = pathLength * (1 - currentThreadProgress);
+                    threadPath.style.strokeDashoffset = offset;
+                    threadPath.style.transition = 'stroke-dashoffset 0.8s ease-out';
+                }
+            }
+            
+            // Experience items reveal on scroll
+            const experienceItems = document.querySelectorAll('.experience-item');
+            const projectCards = document.querySelectorAll('.project-card');
+            const aboutContent = document.querySelector('.about-content');
+            const skillCategories = document.querySelectorAll('.skill-category');
+            const contactContent = document.querySelector('.contact-content');
+            
+            function updateExperienceItems() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                
+                experienceItems.forEach((item, index) => {
+                    const itemTop = item.getBoundingClientRect().top + scrollPosition;
+                    
+                    if (scrollPosition + windowHeight * 0.8 > itemTop) {
+                        setTimeout(() => {
+                            item.classList.add('reveal');
+                        }, index * 150);
+                    }
+                });
+            }
+            
+            function updateProjectCards() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                
+                projectCards.forEach((card, index) => {
+                    const cardTop = card.getBoundingClientRect().top + scrollPosition;
+                    
+                    if (scrollPosition + windowHeight * 0.75 > cardTop) {
+                        setTimeout(() => {
+                            card.classList.add('reveal');
+                        }, index * 200);
+                    }
+                });
+            }
+            
+            function updateAboutSection() {
+                if (!aboutContent) return;
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                const aboutTop = aboutContent.getBoundingClientRect().top + scrollPosition;
+                
+                if (scrollPosition + windowHeight * 0.75 > aboutTop) {
+                    aboutContent.classList.add('reveal');
+                }
+            }
+            
+            function updateSkillsSection() {
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                
+                skillCategories.forEach((category, index) => {
+                    const categoryTop = category.getBoundingClientRect().top + scrollPosition;
+                    
+                    if (scrollPosition + windowHeight * 0.75 > categoryTop) {
+                        setTimeout(() => {
+                            category.classList.add('reveal');
+                        }, index * 200);
+                    }
+                });
+            }
+            
+            function updateContactSection() {
+                if (!contactContent) return;
+                const scrollPosition = window.scrollY;
+                const windowHeight = window.innerHeight;
+                const contactTop = contactContent.getBoundingClientRect().top + scrollPosition;
+                
+                if (scrollPosition + windowHeight * 0.75 > contactTop) {
+                    contactContent.classList.add('reveal');
+                }
+            }
+            
+            // Scroll event listener
+            window.addEventListener('scroll', () => {
+                updateSidebarVisibility();
+                updateActiveTab();
+                updateProcessSteps();
+                updateExperienceItems();
+                updateProjectCards();
+                updateAboutSection();
+                updateSkillsSection();
+                updateContactSection();
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const offsetTop = targetId === '#hero' ? 0 : targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Initialize
+            updateSidebarVisibility();
+            updateActiveTab();
+            updateProcessSteps();
+            
+            // Recalculate on resize
+            window.addEventListener('resize', () => {
+                if (threadDrawn) {
+                    threadPath.classList.remove('drawn');
+                    threadDrawn = false;
+                    drawProcessThread();
+                    threadDrawn = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
